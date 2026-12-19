@@ -1,0 +1,9 @@
+{
+  "id": "application-tracker",
+  "name": "Application Tracker",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.0",
+  "description": "Track applications in a single .jobs file with table and board views.",
+  "author": "leahyang2002-bit",
+  "isDesktopOnly": true
+}
