@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "id": "example-0",
+      "jobTrack": "AIE",
+      "company": "Orbit Example",
+      "role": "AI Engineer",
+      "location": "Remote",
+      "jobUrl": "https://example.org/jobs/0",
+      "applicationStatus": "Saved",
+      "appliedOn": "",
+      "followUp": "",
+      "jd": "",
+      "sources": []
+    },
+    {
+      "id": "example-1",
+      "jobTrack": "MLE",
+      "company": "Example Studio",
+      "role": "ML Engineer",
+      "location": "London",
+      "jobUrl": "https://example.org/jobs/1",
+      "applicationStatus": "待筛选",
+      "appliedOn": "",
+      "followUp": "",
+      "jd": "",
+      "sources": []
+    },
+    {
+      "id": "example-2",
+      "jobTrack": "MLE",
+      "company": "Sample Robotics",
+      "role": "Vision Intern",
+      "location": "Tokyo",
+      "jobUrl": "https://example.org/jobs/2",
+      "applicationStatus": "待筛选",
+      "appliedOn": "",
+      "followUp": "",
+      "jd": "",
+      "sources": []
+    }
+  ]
+}
