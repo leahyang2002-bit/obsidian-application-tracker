@@ -1,0 +1,9 @@
+*.jobs
+!example.jobs
+*.xlsx
+*.xls
+.env*
+.obsidian/
+node_modules/
+__pycache__/
+.DS_Store
