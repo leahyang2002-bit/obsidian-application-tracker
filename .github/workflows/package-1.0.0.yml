@@ -1,0 +1,27 @@
+name: Package Application Tracker 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/package-1.0.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify and publish the three installation files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for asset in main.js manifest.json styles.css; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$asset?ref=$GITHUB_SHA" > "$asset"
+          done
+          sha256sum --check <<'CHECKSUMS'
+          bb4e049d82840e3c607d4ad2106ac7f39cce96b64649d0fec34b451103e240ea  main.js
+          f312991804dbfd208dd67e207b003fb63b71f05e63e289fed47f8ef7f06276db  manifest.json
+          1d4abba93817cc7df1bed3e2a571349ceefd65b72bbafca2acbcbb55bf7c1ecd  styles.css
+          CHECKSUMS
+          test "$(jq -r .version manifest.json)" = 1.0.0
+          gh release create 1.0.0 main.js manifest.json styles.css --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Application Tracker 1.0.0' --notes 'First desktop release. Track applications in a single local file with inline edits, status dropdowns, a board and weekly summaries. Install main.js, manifest.json and styles.css together. The optional Excel import utility is available in the source repository.'
